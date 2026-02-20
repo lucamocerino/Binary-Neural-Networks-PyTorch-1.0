@@ -21,7 +21,7 @@ def conv1x1(in_planes, out_planes, wbit, abit, stride=1):
 class BasicBlock(nn.Module):
     expansion = 1
 
-    def __init__(self, in_planes, planes, wbit, abit, sparsity_list, stride=1):
+    def __init__(self, in_planes, planes, wbit, abit, stride=1):
         super(BasicBlock, self).__init__()
         
         self.bb = nn.Sequential(
@@ -36,7 +36,7 @@ class BasicBlock(nn.Module):
         if stride != 1 or in_planes != self.expansion*planes:
             self.shortcut = nn.Sequential(
                 conv1x1(in_planes, self.expansion*planes, wbit=wbit, abit=abit, stride=stride),
-                nn.BatchNorm2d(self.expansion*planes,sparsity_list)
+                nn.BatchNorm2d(self.expansion*planes)
             )
 
     def forward(self, x):
