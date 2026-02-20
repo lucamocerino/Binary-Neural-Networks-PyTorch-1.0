@@ -61,7 +61,7 @@ class XNORConv2d(Module):
         mean_grad = mean_grad * self.conv.weight.data.sign()
 
         self.fp_weights.grad = binary_grad + mean_grad
-        self.fp_weights.grad = self.fp_weights.grad * self.fp_weights.data[0].nelement() * (1-1/self.fp_weights.data.size(1))
+        self.fp_weights.grad = self.fp_weights.grad * self.fp_weights[0].nelement() * (1-1/self.fp_weights.size(1))
 
 class BNConvReLU(Module):
     def __init__(self, in_channels, out_channels, kernel_size, stride=1, padding=0, groups=1, bias=True, dropout_ratio=0):
@@ -118,7 +118,7 @@ class XNORLinear(Module):
         mean_grad = mean_grad * self.linear.weight.data.sign()
 
         self.fp_weights.grad = binary_grad + mean_grad
-        self.fp_weights.grad = self.fp_weights.grad * self.fp_weights.data[0].nelement() * (1-1/self.fp_weights.data.size(1))
+        self.fp_weights.grad = self.fp_weights.grad * self.fp_weights[0].nelement() * (1-1/self.fp_weights.size(1))
         return
 
 class BNLinearReLU(Module):
